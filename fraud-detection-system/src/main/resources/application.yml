@@ -11,7 +11,7 @@ spring:
         name: transaction-topic
     destination:
       topic:
-        name: fraudulent-topic
+        name: fraud-alert-topic
     bootstrap-servers: localhost:19092
     streams:
       application-id: fraud-detection-stream
