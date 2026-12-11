@@ -1,10 +1,11 @@
-package com.booking.frauddetectionsystem.producer;
+package com.booking.frauddetectionsystem.stream;
 
 
 import com.booking.frauddetectionsystem.event.Transaction;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.kafka.streams.StreamsBuilder;
 import org.apache.kafka.streams.kstream.KStream;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -22,11 +23,8 @@ public class FraudDetectionStream {
     @Value("${spring.kafka.destination.topic.name}")
     private String destinationTopic;
 
-    private final ObjectMapper objectMapper;
-
-    public FraudDetectionStream(ObjectMapper objectMapper) {
-        this.objectMapper = objectMapper;
-    }
+    @Autowired
+    private ObjectMapper objectMapper;
 
     @Bean
     public KStream<String, String> fraudDetectStream(StreamsBuilder builder) {

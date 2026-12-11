@@ -2,9 +2,11 @@ package com.booking.kafkatxproducer.producer;
 
 import lombok.extern.slf4j.Slf4j;
 import com.booking.kafkatxproducer.event.Transaction;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
+import tools.jackson.databind.ObjectMapper;
 
 import java.time.LocalDateTime;
 import java.util.concurrent.ThreadLocalRandom;
@@ -16,11 +18,11 @@ public class TransactionPublisher {
     @Value("${spring.kafka.topic.name}")
     private String topicName;
 
-    private final KafkaTemplate<String, Transaction> kafkaTemplate;
+    @Autowired
+    private KafkaTemplate<String, String> kafkaTemplate;
 
-    public TransactionPublisher(KafkaTemplate<String, Transaction> kafkaTemplate) {
-        this.kafkaTemplate = kafkaTemplate;
-    }
+    @Autowired
+    private ObjectMapper mapper;
 
     public String publishTransactions() {
         for (int i = 0; i < 50; i++) {
@@ -31,8 +33,8 @@ public class TransactionPublisher {
                     "USER_" + i,
                     amount,
                     LocalDateTime.now().toString());
-
-            kafkaTemplate.send(topicName, transactionId, tx);
+            String jsonAsString=mapper.writeValueAsString(tx);
+            kafkaTemplate.send(topicName, transactionId, jsonAsString);
             log.info("Publishing transaction {} to topic {}", transactionId, topicName);
         }
 
