@@ -38,6 +38,6 @@ public class TransactionPublisher {
             log.info("Publishing transaction {} to topic {}", transactionId, topicName);
         }
 
-        return "✅50 transactions sent to Kafka.";
+        return "✅ 50 transactions sent to Kafka.";
     }
 }
